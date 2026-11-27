@@ -619,6 +619,7 @@ footer{
   .cmdbar-state{font-size:9.5px;padding:4px 7px}
   .cmdpanel{max-height:min(72vh,620px);border-radius:18px}
   .cmdlog{min-height:110px}
+  #cmdInput{font-size:16px}
   .cmdcta{flex-direction:column;align-items:flex-start;gap:11px}
   .cmdcta .cmdgo{width:100%}
 }
@@ -1542,6 +1543,18 @@ footer{
   });
 
   /* ---------- boot ---------- */
+  function fitKeyboard(){
+    var vv = window.visualViewport;
+    if(!vv) return;
+    var gap = Math.round(window.innerHeight - vv.height - vv.offsetTop);
+    dock.style.bottom = gap > 80 ? gap + "px" : "";
+    if(state.open) setTimeout(toBottom, 60);
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize", fitKeyboard);
+    window.visualViewport.addEventListener("scroll", fitKeyboard);
+  }
+
   setConn("connecting");
   fetchAll();
   startSSE();
