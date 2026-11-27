@@ -477,6 +477,150 @@ footer{
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ================= 합동 비서실 명령창 (실시간) ================= */
+.app{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+
+.card.cmdcta{
+  display:flex;align-items:center;gap:14px;justify-content:space-between;
+  background:linear-gradient(140deg,#1b2536,#111a28);
+  color:#fff;border:0;box-shadow:0 14px 30px rgba(17,26,40,.18);
+  margin-bottom:16px;
+}
+.cmdcta .cmdcta-l{min-width:0}
+.cmdcta .chip-label{background:rgba(255,255,255,.12);color:#cfe9dd}
+.cmdcta h3{margin:7px 0 0;font-size:16px;font-weight:900;letter-spacing:-.02em}
+.cmdcta p{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:#b9c4d4;font-weight:500}
+.cmdcta .cmdgo{
+  flex:0 0 auto;appearance:none;border:0;cursor:pointer;font-family:inherit;
+  background:var(--mint);color:#06281d;font-weight:900;font-size:12.5px;
+  padding:11px 15px;border-radius:13px;white-space:nowrap;
+}
+
+.cmddock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;pointer-events:none}
+.cmddock-in{
+  width:100%;max-width:980px;display:flex;flex-direction:column;align-items:flex-end;gap:9px;
+  padding:0 14px calc(10px + env(safe-area-inset-bottom));
+}
+.cmdbar{
+  pointer-events:auto;appearance:none;border:0;cursor:pointer;width:100%;font-family:inherit;
+  display:flex;align-items:center;gap:10px;text-align:left;
+  background:linear-gradient(135deg,#1b2536,#111a28);color:#fff;
+  border-radius:18px;padding:11px 15px;
+  box-shadow:0 12px 28px rgba(17,26,40,.3);
+}
+.cmdbar-ico{font-size:17px;line-height:1}
+.cmdbar-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.cmdbar-txt b{font-size:13.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdbar-txt small{font-size:11px;color:#a9b6c8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmdbar-state{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  font-size:10.5px;font-weight:800;color:#cfe9dd;background:rgba(255,255,255,.08);
+  padding:5px 9px;border-radius:999px;white-space:nowrap;
+}
+.cmdbar-state i{display:block;width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.cmdbar-state.warn{color:#ffe6b8}
+.cmdbar-state.warn i{background:#f6b73c}
+.cmdbar-state.off{color:#c3ccd9}
+.cmdbar-state.off i{background:#8b97a8}
+.cmdbar-badge{
+  flex:0 0 auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  background:var(--mint);color:#06281d;font-size:11px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.cmdbar-chev{flex:0 0 auto;font-size:11px;color:#8f9dae;transition:transform .18s ease}
+.cmddock[data-open="true"] .cmdbar-chev{transform:rotate(180deg)}
+
+.cmdpanel{
+  pointer-events:auto;display:none;width:min(430px,100%);max-height:min(68vh,580px);
+  flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 20px 52px rgba(17,26,40,.24);
+}
+.cmddock[data-open="true"] .cmdpanel{display:flex;animation:cmdIn .2s ease-out}
+@keyframes cmdIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+
+.cmdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;border-bottom:1px solid var(--line);background:#fff}
+.cmdhead-l{display:flex;align-items:center;gap:10px;min-width:0}
+.cmddot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(34,197,139,.15)}
+.cmddot.warn{background:#f6b73c;box-shadow:0 0 0 4px rgba(246,183,60,.16)}
+.cmddot.off{background:#98a4b5;box-shadow:0 0 0 4px rgba(152,164,181,.18)}
+.cmdhead h2{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+.cmdhead p{margin:1px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.cmdhead-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.cmdicon{
+  appearance:none;border:1px solid var(--line);background:#f6f7f9;color:#4b5666;cursor:pointer;font-family:inherit;
+  font-size:11px;font-weight:800;border-radius:10px;padding:6px 9px;
+}
+#cmdClose{font-size:15px;line-height:1;padding:5px 10px}
+
+.cmdlog{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px;background:#fbfbfc;min-height:130px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.cmdempty{margin:auto;text-align:center;font-size:12px;color:var(--muted);font-weight:600;line-height:1.6}
+.cmdmsg{display:flex;max-width:100%}
+.cmdmsg .cbody{display:flex;flex-direction:column;gap:3px;max-width:86%}
+.cmdmsg.me{align-self:flex-end}
+.cmdmsg.me .cbody{align-items:flex-end}
+.cmdmsg.guest{align-self:flex-start}
+.cmdmsg.ai{align-self:flex-start}
+.cbody .cwho{display:flex;align-items:center;gap:6px;padding:0 2px;font-size:10px;font-weight:700;color:var(--muted)}
+.cbody .cwho time{font-weight:600;color:#98a2b2}
+.cbody .cwho .st{font-size:9.5px;font-weight:900;padding:1.5px 6px;border-radius:999px;background:#eceef2;color:#6b7383}
+.cbody .cwho .st.work{background:#fff3dc;color:#9a6b06}
+.cbody .cwho .st.done{background:var(--mint-soft);color:var(--mint-deep)}
+.bubble{
+  padding:9px 12px;border-radius:15px;background:#eef1f6;color:var(--ink);
+  font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word;
+}
+.cmdmsg.me .bubble{background:var(--navy);color:#fff;border-bottom-right-radius:5px}
+.cmdmsg.guest .bubble{background:#e9eefb;color:#22314f;border-bottom-left-radius:5px}
+.cmdmsg.ai .bubble{background:var(--mint-soft);color:#0c5a42;border:1px solid #d3efe2;border-bottom-left-radius:5px}
+
+.cmdform{padding:11px 12px 12px;border-top:1px solid var(--line);background:#fff}
+.cmdsender{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.csender,.cmention{
+  appearance:none;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:#f6f7f9;color:#5a6474;
+  font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;
+}
+.csender.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cmention{margin-left:auto;background:var(--mint-soft);border-color:#cdeede;color:var(--mint-deep)}
+.cmdrow{display:flex;gap:7px}
+#cmdInput{
+  flex:1;min-width:0;font-family:inherit;font-size:13px;color:var(--ink);
+  border:1px solid #dfe3ea;border-radius:12px;padding:10px 12px;background:#fbfbfc;
+}
+#cmdInput:focus{outline:none;border-color:var(--mint);background:#fff;box-shadow:0 0 0 3px rgba(34,197,139,.12)}
+.cmdsend{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;
+  background:var(--mint);color:#06281d;font-size:12.5px;font-weight:900;
+  padding:0 16px;border-radius:12px;
+}
+.cmdsend:disabled{opacity:.55;cursor:default}
+.cmdtip{margin:8px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+.cmdtip b{color:var(--mint-deep)}
+
+.cmdtoast{
+  position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(6px);
+  z-index:90;pointer-events:none;max-width:88vw;
+  background:rgba(17,26,40,.95);color:#fff;font-size:12px;font-weight:700;
+  padding:9px 14px;border-radius:999px;opacity:0;transition:opacity .2s ease,transform .2s ease;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cmdtoast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .cmdbar-txt small{display:none}
+  .cmdbar-state{font-size:9.5px;padding:4px 7px}
+  .cmdpanel{max-height:min(72vh,620px);border-radius:18px}
+  .cmdlog{min-height:110px}
+  .cmdcta{flex-direction:column;align-items:flex-start;gap:11px}
+  .cmdcta .cmdgo{width:100%}
+}
+
 </style>
 </head>
 <body class="motion">
@@ -508,6 +652,15 @@ footer{
         <span class="chip-label">Workspace</span>
         <h2>5개 파트가 가동 중이에요</h2>
         <p>공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
+      </div>
+
+      <div class="card cmdcta">
+        <div class="cmdcta-l">
+          <span class="chip-label">Live Command</span>
+          <h3>합동 비서실 명령창</h3>
+          <p><b>@이동글</b> 로 지시를 남기면 새로고침 없이 접수·처리 상태가 보입니다. 친구에게는 이 페이지 주소를 그대로 보내 주세요.</p>
+        </div>
+        <button class="cmdgo" type="button" data-cmd-open="1">명령창 열기</button>
       </div>
 
       <div class="chips">
@@ -642,6 +795,55 @@ footer{
     이동글 비서실 · 2026-11-28 04:29 기준
   </footer>
 </div>
+
+<!-- ================= 합동 비서실 명령창 (실시간) ================= -->
+<div class="cmddock" id="cmdDock" data-open="false">
+  <div class="cmddock-in">
+
+    <section class="cmdpanel" id="cmdPanel" aria-label="합동 비서실 명령창" aria-hidden="true">
+      <header class="cmdhead">
+        <div class="cmdhead-l">
+          <span class="cmddot" id="cmdDot" aria-hidden="true"></span>
+          <div>
+            <h2>합동 비서실</h2>
+            <p id="cmdOfficeState">이동글 · 상태 확인 중</p>
+          </div>
+        </div>
+        <div class="cmdhead-r">
+          <button class="cmdicon" id="cmdCopy" type="button" title="친구에게 보낼 페이지 주소 복사">주소 복사</button>
+          <button class="cmdicon" id="cmdClose" type="button" aria-label="명령창 닫기">×</button>
+        </div>
+      </header>
+
+      <div class="cmdlog" id="cmdLog" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="cmdempty" id="cmdEmpty">아직 메시지가 없습니다. 첫 지시를 남겨 보세요.</div>
+      </div>
+
+      <form class="cmdform" id="cmdForm" autocomplete="off">
+        <div class="cmdsender" role="group" aria-label="발신자 선택">
+          <button type="button" class="csender on" data-sender="대표님" aria-pressed="true">대표님</button>
+          <button type="button" class="csender" data-sender="게스트/친구" aria-pressed="false">게스트/친구</button>
+          <button type="button" class="cmention" id="cmdMention">@이동글</button>
+        </div>
+        <div class="cmdrow">
+          <input id="cmdInput" type="text" maxlength="300" placeholder="@이동글 로 지시를 남겨 주세요" aria-label="메시지 입력">
+          <button class="cmdsend" id="cmdSend" type="submit">전송</button>
+        </div>
+        <p class="cmdtip">친구에게는 이 페이지 주소를 그대로 보내면 됩니다. <b>@이동글 …</b> 처럼 남기면 접수되고, 상태가 <b>대기중 → 처리중 → 완료</b> 로 바뀝니다.</p>
+      </form>
+    </section>
+
+    <button class="cmdbar" id="cmdBar" type="button" aria-expanded="false" aria-controls="cmdPanel">
+      <span class="cmdbar-ico" aria-hidden="true">💬</span>
+      <span class="cmdbar-txt"><b>합동 비서실 명령창</b><small>@이동글 로 지시 · 실시간 수신</small></span>
+      <span class="cmdbar-badge" id="cmdBadge" hidden>0</span>
+      <span class="cmdbar-state" id="cmdState"><i></i>연결 중</span>
+      <span class="cmdbar-chev" aria-hidden="true">⌃</span>
+    </button>
+
+  </div>
+</div>
+
 
 <script>
 (function(){
@@ -989,6 +1191,362 @@ footer{
   window.DongleOffice = { closeDetail:closeDetail, goMeeting:function(){ switchTab("meeting"); closeDetail(); }, openSpace:openSpace };
   setTimeout(function(){ openSpace("command", true); }, 260);
 
+})();
+</script>
+<script>
+/* ================= 합동 비서실 명령창 · Firebase Realtime Database ================= */
+(function(){
+  "use strict";
+
+  var DB = "https://dongle-office-default-rtdb.firebaseio.com";
+  var dock = document.getElementById("cmdDock");
+  if(!dock) return;
+
+  var el = {
+    panel: document.getElementById("cmdPanel"),
+    log: document.getElementById("cmdLog"),
+    empty: document.getElementById("cmdEmpty"),
+    form: document.getElementById("cmdForm"),
+    input: document.getElementById("cmdInput"),
+    send: document.getElementById("cmdSend"),
+    mention: document.getElementById("cmdMention"),
+    bar: document.getElementById("cmdBar"),
+    badge: document.getElementById("cmdBadge"),
+    state: document.getElementById("cmdState"),
+    dot: document.getElementById("cmdDot"),
+    office: document.getElementById("cmdOfficeState"),
+    close: document.getElementById("cmdClose"),
+    copy: document.getElementById("cmdCopy")
+  };
+
+  var state = { sender:"대표님", open:false, msgs:{}, conn:"connecting", mine:{}, sending:false, lastSeen:0 };
+  try{ state.lastSeen = Number(localStorage.getItem("dongle-cmd-seen") || 0) || 0; }catch(e){}
+
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function timeOf(ts){
+    var d = new Date(Number(ts));
+    if(isNaN(d.getTime())) return "";
+    var now = new Date();
+    var same = d.toDateString() === now.toDateString();
+    return (same ? "" : pad(d.getMonth()+1) + "-" + pad(d.getDate()) + " ") + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  var STATUS = {
+    "pending":  ["대기중",""],
+    "waiting":  ["대기중",""],
+    "queued":   ["대기중",""],
+    "working":  ["처리중","work"],
+    "processing":["처리중","work"],
+    "진행중":   ["처리중","work"],
+    "done":     ["완료","done"],
+    "complete": ["완료","done"],
+    "completed":["완료","done"],
+    "완료":     ["완료","done"],
+    "error":    ["확인 필요","work"]
+  };
+  function statusOf(m){
+    var k = String(m.status == null ? "pending" : m.status).toLowerCase();
+    return STATUS[k] || [String(m.status), ""];
+  }
+
+  function toast(msg){
+    var t = document.getElementById("cmdToast");
+    if(!t){ t = document.createElement("div"); t.className = "cmdtoast"; t.id = "cmdToast"; document.body.appendChild(t); }
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("on"); }, 2400);
+  }
+
+  /* ---------- message store ---------- */
+  function list(){
+    var out = [];
+    for(var k in state.msgs){
+      if(!Object.prototype.hasOwnProperty.call(state.msgs, k)) continue;
+      var m = state.msgs[k];
+      if(!m || typeof m !== "object" || typeof m.text !== "string" || !m.text.trim()) continue;
+      out.push({
+        id: k,
+        sender: String(m.sender || "게스트/친구"),
+        text: m.text,
+        ts: Number(m.timestamp) || 0,
+        status: m.status
+      });
+    }
+    out.sort(function(a,b){ return (a.ts - b.ts) || (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0)); });
+    return out.slice(-80);
+  }
+
+  function render(){
+    var items = list();
+    var stick = (el.log.scrollHeight - el.log.scrollTop - el.log.clientHeight) < 48;
+
+    el.empty.hidden = items.length > 0;
+    el.log.querySelectorAll(".cmdmsg").forEach(function(n){ n.remove(); });
+
+    if(items.length){
+      var frag = document.createDocumentFragment();
+      items.forEach(function(m){
+        var cls = m.sender === "이동글" ? "ai" : (m.sender === "대표님" ? "me" : "guest");
+        var st = statusOf(m);
+        var row = document.createElement("div");
+        row.className = "cmdmsg " + cls;
+        row.setAttribute("data-id", m.id);
+        row.innerHTML = '<div class="cbody">'
+          + '<div class="cwho"><span>' + esc(m.sender) + '</span>'
+          + '<time>' + esc(timeOf(m.ts)) + '</time>'
+          + '<span class="st' + (st[1] ? " " + st[1] : "") + '">' + esc(st[0]) + '</span></div>'
+          + '<div class="bubble">' + esc(m.text) + '</div>'
+          + '</div>';
+        frag.appendChild(row);
+      });
+      el.log.appendChild(frag);
+    }
+
+    /* unread + last seen */
+    var newest = 0;
+    items.forEach(function(m){ if(m.ts > newest) newest = m.ts; });
+    if(state.open){
+      if(newest > state.lastSeen) markSeen(newest);
+    }else{
+      var n = 0;
+      items.forEach(function(m){ if(m.ts > state.lastSeen && !state.mine[m.id]) n++; });
+      if(n > 0){ el.badge.hidden = false; el.badge.textContent = n > 99 ? "99+" : String(n); }
+      else { el.badge.hidden = true; }
+    }
+
+    if(state.open && (stick || !el.log.dataset.drawn)) toBottom();
+    el.log.dataset.drawn = "1";
+  }
+
+  function markSeen(ts){
+    state.lastSeen = ts;
+    try{ localStorage.setItem("dongle-cmd-seen", String(ts)); }catch(e){}
+    el.badge.hidden = true;
+  }
+  function toBottom(){ el.log.scrollTop = el.log.scrollHeight; }
+
+  /* ---------- Firebase sync ---------- */
+  function apply(path, data, isPut){
+    if(path === "/" || path === "" || path == null){
+      if(isPut){
+        state.msgs = (data && typeof data === "object") ? data : {};
+      }else if(data && typeof data === "object"){
+        for(var k in data){
+          if(data[k] === null) delete state.msgs[k];
+          else state.msgs[k] = data[k];
+        }
+      }
+    }else{
+      var parts = String(path).split("/").filter(function(p){ return p !== ""; });
+      var id = parts[0];
+      if(parts.length === 1){
+        if(data === null) delete state.msgs[id];
+        else if(isPut) state.msgs[id] = data;
+        else{
+          var merged = {};
+          var cur = state.msgs[id] || {};
+          for(var a in cur) merged[a] = cur[a];
+          for(var b in data) merged[b] = data[b];
+          state.msgs[id] = merged;
+        }
+      }else{
+        var target = state.msgs[id];
+        if(!target || typeof target !== "object") target = {};
+        if(data && typeof data === "object"){
+          for(var f in data){
+            if(data[f] === null) delete target[f];
+            else target[f] = data[f];
+          }
+        }
+        state.msgs[id] = target;
+      }
+    }
+    render();
+  }
+
+  function onEvent(e){
+    var d;
+    try{ d = JSON.parse(e.data); }catch(err){ return; }
+    if(!d || typeof d !== "object") return;
+    apply(d.path || "/", d.data, e.type === "put");
+  }
+
+  var es = null, pollTimer = null, retryTimer = null;
+
+  function fetchAll(){
+    return fetch(DB + "/messages.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(j){ apply("/", j, true); if(state.conn === "off") setConn("poll"); })
+      .catch(function(){ setConn("off"); });
+  }
+
+  function startPolling(){
+    if(pollTimer) return;
+    setConn("poll");
+    pollTimer = setInterval(fetchAll, 3000);
+    fetchAll();
+  }
+  function stopPolling(){
+    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  }
+
+  function setConn(kind){
+    state.conn = kind;
+    var map = { live:["실시간 연결",""], poll:["3초 갱신","warn"], off:["오프라인","off"], connecting:["연결 중",""] };
+    var v = map[kind] || map.connecting;
+    el.state.className = "cmdbar-state" + (v[1] ? " " + v[1] : "");
+    el.state.innerHTML = "<i></i>" + v[0];
+    el.dot.className = "cmddot" + (v[1] ? " " + v[1] : "");
+  }
+
+  function startSSE(){
+    if(!window.EventSource){ startPolling(); return; }
+    if(es){ try{ es.close(); }catch(e){} es = null; }
+    setConn("connecting");
+    try{ es = new EventSource(DB + "/messages.json"); }catch(err){ startPolling(); return; }
+
+    es.addEventListener("open", function(){ setConn("live"); stopPolling(); });
+    es.addEventListener("put", onEvent);
+    es.addEventListener("patch", onEvent);
+    es.onerror = function(){
+      if(es){ try{ es.close(); }catch(e){} es = null; }
+      startPolling();
+      if(retryTimer) clearTimeout(retryTimer);
+      retryTimer = setTimeout(function(){ retryTimer = null; if(!es) startSSE(); }, 45000);
+    };
+  }
+
+  function loadOffice(){
+    fetch(DB + "/office_state.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(!j || typeof j !== "object"){ el.office.textContent = "이동글 · 대기 중"; return; }
+        var s = j.status || "대기 중";
+        el.office.textContent = "이동글 · " + s;
+        el.office.title = (j.headline ? j.headline + " · " : "") + (j.note || "");
+      })
+      .catch(function(){});
+  }
+
+  /* ---------- send ---------- */
+  function send(){
+    var text = el.input.value.trim();
+    if(!text || state.sending) return;
+
+    var payload = {
+      sender: state.sender,
+      target: /이동글/.test(text) ? "@이동글" : "전체",
+      text: text,
+      timestamp: Date.now(),
+      status: "pending"
+    };
+
+    state.sending = true;
+    el.send.disabled = true;
+
+    fetch(DB + "/messages.json", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    })
+    .then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function(j){
+      if(j && j.name){
+        state.mine[j.name] = true;
+        state.msgs[j.name] = payload;
+        render();
+        toBottom();
+      }
+      el.input.value = "";
+    })
+    .catch(function(){
+      toast("전송 실패 — 연결을 확인한 뒤 다시 시도해 주세요");
+    })
+    .then(function(){
+      state.sending = false;
+      el.send.disabled = false;
+    });
+  }
+
+  /* ---------- open / close ---------- */
+  function open(force){
+    var v = (typeof force === "boolean") ? force : !state.open;
+    state.open = v;
+    dock.setAttribute("data-open", v ? "true" : "false");
+    el.bar.setAttribute("aria-expanded", v ? "true" : "false");
+    el.panel.setAttribute("aria-hidden", v ? "false" : "true");
+    if(v){
+      markSeen(Date.now());
+      render();
+      setTimeout(toBottom, 40);
+      if(window.innerWidth > 640) setTimeout(function(){ try{ el.input.focus(); }catch(e){} }, 80);
+    }
+  }
+
+  el.bar.addEventListener("click", function(){ open(); });
+  el.close.addEventListener("click", function(){ open(false); });
+  el.form.addEventListener("submit", function(ev){ ev.preventDefault(); send(); });
+
+  el.mention.addEventListener("click", function(){
+    var v = el.input.value;
+    if(v.indexOf("@이동글") === -1){
+      el.input.value = "@이동글 " + v.replace(/^\s+/, "");
+    }
+    try{ el.input.focus(); el.input.setSelectionRange(el.input.value.length, el.input.value.length); }catch(e){}
+  });
+
+  var senderBtns = dock.querySelectorAll(".csender");
+  for(var i=0;i<senderBtns.length;i++){
+    (function(b){
+      b.addEventListener("click", function(){
+        state.sender = b.getAttribute("data-sender");
+        for(var j=0;j<senderBtns.length;j++){
+          var on = senderBtns[j] === b;
+          senderBtns[j].classList.toggle("on", on);
+          senderBtns[j].setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        try{ el.input.focus(); }catch(e){}
+      });
+    })(senderBtns[i]);
+  }
+
+  el.copy.addEventListener("click", function(){
+    var url = location.href.split("#")[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(
+        function(){ toast("페이지 주소를 복사했습니다 — 친구에게 보내세요"); },
+        function(){ toast(url); }
+      );
+    }else{ toast(url); }
+  });
+
+  var openers = document.querySelectorAll("[data-cmd-open]");
+  for(var o=0;o<openers.length;o++){
+    openers[o].addEventListener("click", function(){ open(true); });
+  }
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && state.open) open(false);
+  });
+
+  /* ---------- boot ---------- */
+  setConn("connecting");
+  fetchAll();
+  startSSE();
+  loadOffice();
+  setInterval(loadOffice, 30000);
+
+  window.DongleCommand = { open:open, send:send };
 })();
 </script>
 </body>
